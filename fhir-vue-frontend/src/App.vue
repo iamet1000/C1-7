@@ -87,7 +87,15 @@ const queryPatientId = ref('');
 const singlePatientResult = ref(null);
 
 // --- 執行方法 ---
-
+const createOrganization = async () => {
+  try {
+    const res = await axios.post(`${API_BASE}/organization`, { name: orgName.value });
+    orgResult.value = res.data;
+    queryOrgId.value = res.data.id; // 自動填入下方查詢框方便測試
+  } catch (error) {
+    alert('建立失敗');
+  }
+};
 
 const createLocation = async () => {
   try {
